@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import LogoutButton from '../../LogoutButton';
 import { closeMyBrief, getMyBriefById, type Brief } from '../../api/brief.api';
+import { acceptOffer, getBriefOffers, rejectOffer } from '../../api/offer.api';
+import type { OfferDTO } from '../../types/api';
 import './Dashboard.css';
 
 const budgetRangeLabels: Record<string, string> = {
@@ -51,6 +53,10 @@ function BusinessBriefDetailPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [isClosing, setIsClosing] = useState(false);
+  const [offers, setOffers] = useState<OfferDTO[]>([]);
+  const [offersLoading, setOffersLoading] = useState(false);
+  const [offersError, setOffersError] = useState<string | null>(null);
+  const [offerActionId, setOfferActionId] = useState<number | null>(null);
 
   useEffect(() => {
     if (!briefId) {
@@ -85,12 +91,52 @@ function BusinessBriefDetailPage() {
       }
     };
 
+    const fetchOffers = async () => {
+      if (!briefId) return;
+      setOffersLoading(true);
+      setOffersError(null);
+
+      try {
+        const data = await getBriefOffers(briefId);
+        if (isMounted) {
+          setOffers(data);
+        }
+      } catch (error) {
+        console.error('Error loading offers:', error);
+        if (!isMounted) return;
+
+        const message =
+          error instanceof Error && error.message
+            ? error.message
+            : 'Nu am putut încărca ofertele pentru acest brief.';
+        setOffersError(message);
+      } finally {
+        if (isMounted) {
+          setOffersLoading(false);
+        }
+      }
+    };
+
     fetchBrief();
+    fetchOffers();
 
     return () => {
       isMounted = false;
     };
   }, [briefId]);
+
+  const refreshAfterAccept = async () => {
+    if (!briefId) return;
+
+    try {
+      const updatedBrief = await getMyBriefById(briefId);
+      setBrief(updatedBrief);
+      const updatedOffers = await getBriefOffers(briefId);
+      setOffers(updatedOffers);
+    } catch (error) {
+      console.error('Error refreshing data after accepting offer:', error);
+    }
+  };
 
   const handleCloseBrief = async () => {
     if (!briefId || !brief || brief.status === 'CLOSED' || brief.status === 'CANCELLED') {
@@ -113,6 +159,51 @@ function BusinessBriefDetailPage() {
       setActionError(message);
     } finally {
       setIsClosing(false);
+    }
+  };
+
+  const handleAcceptOffer = async (offerId: number) => {
+    if (!briefId) return;
+
+    setActionError(null);
+    setOfferActionId(offerId);
+
+    try {
+      const updatedBrief = await acceptOffer(offerId);
+      setBrief(updatedBrief);
+      // după accept, backend setează celelalte oferte ca REJECTED / oferta curentă ACCEPTED
+      const updatedOffers = await getBriefOffers(briefId);
+      setOffers(updatedOffers);
+    } catch (error) {
+      console.error('Error accepting offer:', error);
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : 'Nu am putut accepta oferta. Te rugăm să încerci din nou.';
+      setActionError(message);
+    } finally {
+      setOfferActionId(null);
+    }
+  };
+
+  const handleRejectOffer = async (offerId: number) => {
+    setActionError(null);
+    setOfferActionId(offerId);
+
+    try {
+      const updatedOffer = await rejectOffer(offerId);
+      setOffers((prev) =>
+        prev.map((offer) => (offer.id === updatedOffer.id ? updatedOffer : offer)),
+      );
+    } catch (error) {
+      console.error('Error rejecting offer:', error);
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : 'Nu am putut respinge oferta. Te rugăm să încerci din nou.';
+      setActionError(message);
+    } finally {
+      setOfferActionId(null);
     }
   };
 
@@ -289,6 +380,96 @@ function BusinessBriefDetailPage() {
                     </button>
                   </div>
                 )}
+
+                <div className="offers-section">
+                  <div className="offers-header-row">
+                    <div className="offers-title">Oferte primite</div>
+                    {offersLoading && <span className="offers-tag">Se încarcă...</span>}
+                  </div>
+
+                  {offersError ? (
+                    <div className="empty-state">
+                      <div className="empty-icon">⚠️</div>
+                      <p className="empty-text">Nu am putut încărca ofertele.</p>
+                      <p className="empty-subtext">{offersError}</p>
+                    </div>
+                  ) : offers.length === 0 ? (
+                    <div className="empty-state">
+                      <div className="empty-icon">📨</div>
+                      <p className="empty-text">Momentan nu există oferte pentru acest brief.</p>
+                      <p className="empty-subtext">
+                        După ce videografii trimit oferte, le vei vedea aici și le vei putea accepta sau respinge.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="offers-list">
+                      {offers.map((offer) => (
+                        <div key={offer.id} className="offer-card">
+                          <div className="offer-header-row">
+                            <div>
+                              <div className="offer-amount">
+                                {offer.amount.toLocaleString('ro-RO', {
+                                  style: 'currency',
+                                  currency: offer.currency || 'RON',
+                                  maximumFractionDigits: 0,
+                                })}
+                              </div>
+                              <div className="offer-meta">
+                                <span className="offer-meta-item">
+                                  Videograf: {offer.videographer.firstName || ''}{' '}
+                                  {offer.videographer.lastName || ''}
+                                </span>
+                                {offer.deliveryEstimateDays != null && (
+                                  <span className="offer-meta-item">
+                                    Livrare estimată: {offer.deliveryEstimateDays} zile
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <span className={`offer-status-pill ${offer.status.toLowerCase()}`}>
+                              {offer.status === 'PENDING' && 'În așteptare'}
+                              {offer.status === 'ACCEPTED' && 'Acceptată'}
+                              {offer.status === 'REJECTED' && 'Respinsă'}
+                              {offer.status === 'WITHDRAWN' && 'Retrasă'}
+                            </span>
+                          </div>
+
+                          {offer.message && (
+                            <div className="offer-message">
+                              {offer.message}
+                            </div>
+                          )}
+
+                          <div className="offer-footer-row">
+                            <span>
+                              Trimisă: {new Date(offer.createdAt).toLocaleString('ro-RO')}
+                            </span>
+                            {brief.status === 'OPEN' && offer.status === 'PENDING' && (
+                              <div className="offer-actions-row">
+                                <button
+                                  type="button"
+                                  className="offer-reject-button"
+                                  onClick={() => handleRejectOffer(offer.id)}
+                                  disabled={offerActionId === offer.id}
+                                >
+                                  {offerActionId === offer.id ? 'Se respinge...' : 'Respinge'}
+                                </button>
+                                <button
+                                  type="button"
+                                  className="offer-accept-button"
+                                  onClick={() => handleAcceptOffer(offer.id)}
+                                  disabled={offerActionId === offer.id}
+                                >
+                                  {offerActionId === offer.id ? 'Se acceptă...' : 'Acceptă oferta'}
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>

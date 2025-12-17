@@ -1,38 +1,18 @@
 import { apiClient } from './client';
+import type { BriefDTO, BudgetRangeDTO, VideoTypeDTO } from '../types/api';
 
 export interface CreateBriefRequest {
   title: string;
-  videoType: string;
+  videoType: VideoTypeDTO;
   description: string;
-  budgetRange: string;
+  budgetRange: BudgetRangeDTO;
   deadline: string;
-  location?: string;
-  deliverables?: string;
+  location?: string | null;
+  deliverables?: string | null;
 }
 
-export interface BriefUser {
-  auth0Id: string | null;
-  email: string;
-  firstName: string;
-  lastName: string;
-  id: string;
-  role: string;
-}
-
-export interface Brief {
-  id: number;
-  title: string;
-  description: string;
-  budgetRange: string;
-  deadline: string;
-  location: string | null;
-  deliverables: string | null;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
-  videoType: string;
-  user: BriefUser;
-}
+// Alias intern pentru a păstra compatibilitatea cu codul existent
+export type Brief = BriefDTO;
 
 /**
  * Creează un brief nou.
@@ -71,25 +51,25 @@ export async function createBrief(data: CreateBriefRequest) {
  * PUT /api/brief/me/{briefId}
  * Returnează BriefDTO actualizat.
  */
-export async function updateMyBrief(briefId: number | string, data: CreateBriefRequest): Promise<Brief> {
-  return apiClient.put<Brief>(`/brief/me/${briefId}`, data);
+export async function updateMyBrief(briefId: number | string, data: CreateBriefRequest): Promise<BriefDTO> {
+  return apiClient.put<BriefDTO>(`/brief/me/${briefId}`, data);
 }
 
 /**
  * Listează toate brief-urile pentru business-ul curent.
  * GET /api/brief/me/list
  */
-export async function getMyBriefs(status: string = 'ALL'): Promise<Brief[]> {
+export async function getMyBriefs(status: string = 'ALL'): Promise<BriefDTO[]> {
   const query = encodeURIComponent(status);
-  return apiClient.get<Brief[]>(`/brief/me/list?status=${query}`);
+  return apiClient.get<BriefDTO[]>(`/brief/me/list?status=${query}`);
 }
 
 /**
  * Obține detaliile pentru un brief al business-ului curent.
  * GET /api/brief/me/{briefId}
  */
-export async function getMyBriefById(briefId: number | string): Promise<Brief> {
-  return apiClient.get<Brief>(`/brief/me/${briefId}`);
+export async function getMyBriefById(briefId: number | string): Promise<BriefDTO> {
+  return apiClient.get<BriefDTO>(`/brief/me/${briefId}`);
 }
 
 /**
