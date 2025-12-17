@@ -15,6 +15,7 @@ import BusinessDashboard from './pages/Dashboard/BusinessDashboard';
 import BusinessProjectsPage from './pages/Dashboard/BusinessProjectsPage';
 import BusinessBriefsPage from './pages/Dashboard/BusinessBriefsPage';
 import BusinessBriefDetailPage from './pages/Dashboard/BusinessBriefDetailPage';
+import BusinessEditBriefPage from './pages/Dashboard/BusinessEditBriefPage';
 import BusinessOffersPage from './pages/Dashboard/BusinessOffersPage';
 import VideographerDashboard from './pages/Dashboard/VideographerDashboard';
 import PostBriefPage from './pages/Dashboard/PostBriefPage';
@@ -166,6 +167,16 @@ function App() {
               <RequireAuth>
                 <RequireOnboardingComplete>
                   <BusinessBriefDetailPage />
+                </RequireOnboardingComplete>
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/app/business/briefs/:briefId/edit"
+            element={
+              <RequireAuth>
+                <RequireOnboardingComplete>
+                  <BusinessEditBriefPage />
                 </RequireOnboardingComplete>
               </RequireAuth>
             }

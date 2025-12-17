@@ -273,6 +273,12 @@ function BusinessBriefDetailPage() {
 
                 {brief.status !== 'CLOSED' && brief.status !== 'CANCELLED' && (
                   <div className="brief-actions-row">
+                    <Link
+                      to={`/app/business/briefs/${brief.id}/edit`}
+                      className="brief-edit-button"
+                    >
+                      Editează brief-ul
+                    </Link>
                     <button
                       type="button"
                       className="brief-close-button"

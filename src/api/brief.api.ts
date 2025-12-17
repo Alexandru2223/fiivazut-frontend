@@ -67,6 +67,15 @@ export async function createBrief(data: CreateBriefRequest) {
 }
 
 /**
+ * Actualizează un brief existent al business-ului curent.
+ * PUT /api/brief/me/{briefId}
+ * Returnează BriefDTO actualizat.
+ */
+export async function updateMyBrief(briefId: number | string, data: CreateBriefRequest): Promise<Brief> {
+  return apiClient.put<Brief>(`/brief/me/${briefId}`, data);
+}
+
+/**
  * Listează toate brief-urile pentru business-ul curent.
  * GET /api/brief/me/list
  */

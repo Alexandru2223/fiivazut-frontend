@@ -390,6 +390,7 @@
   margin-top: 0.75rem;
   display: flex;
   justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 .brief-close-button {
@@ -412,6 +413,27 @@
 .brief-close-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.brief-edit-button {
+  padding: 0.5rem 1.1rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(59, 130, 246, 0.7);
+  background: rgba(59, 130, 246, 0.12);
+  color: #bfdbfe;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease-out;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brief-edit-button:hover {
+  background: rgba(59, 130, 246, 0.22);
+  transform: translateY(-1px);
 }
 
 .status-pill {
