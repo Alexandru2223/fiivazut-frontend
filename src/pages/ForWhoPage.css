@@ -1,0 +1,286 @@
+.forwho-page-wrapper {
+  min-height: 100vh;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.forwho-page-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.forwho-page-hero {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.forwho-page-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #f9fafb;
+  margin: 0 0 1rem;
+}
+
+.forwho-page-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #cbd5f5;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.forwho-roles-section {
+  margin-top: 1rem;
+}
+
+.forwho-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.forwho-role-card {
+  padding: 2.5rem;
+  border-radius: 2rem;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.forwho-role-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.95);
+}
+
+.business-role {
+  background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.95));
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.videographer-role {
+  background: radial-gradient(circle at 100% 0, rgba(139, 92, 246, 0.15), rgba(15, 23, 42, 0.95));
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+.forwho-role-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.forwho-role-icon {
+  font-size: 2.5rem;
+}
+
+.forwho-role-badge {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #e5e7eb;
+}
+
+.forwho-role-title {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: #f9fafb;
+  margin: 0 0 1rem;
+}
+
+.forwho-role-description {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #cbd5f5;
+  margin: 0 0 2rem;
+}
+
+.forwho-role-features {
+  margin-bottom: 2rem;
+}
+
+.forwho-features-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin: 0 0 1rem;
+}
+
+.forwho-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.forwho-features-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #86efac;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.forwho-features-list li div {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.forwho-features-list li div strong {
+  color: #f9fafb;
+  font-weight: 600;
+}
+
+.forwho-role-use-cases {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.forwho-use-cases-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin: 0 0 1rem;
+}
+
+.forwho-use-cases-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.use-case-tag {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #e5e7eb;
+}
+
+.forwho-cta-section {
+  margin-top: 2rem;
+  padding: 3rem 2.5rem;
+  border-radius: 2rem;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9);
+  text-align: center;
+}
+
+.forwho-cta-content {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.forwho-cta-title {
+  font-size: 2rem;
+  color: #f9fafb;
+  margin: 0;
+}
+
+.forwho-cta-subtitle {
+  font-size: 1rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+.forwho-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.secondary-cta {
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.22s ease-out;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.secondary-cta:hover {
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .forwho-page-wrapper {
+    padding: 1.25rem 1.1rem 2rem;
+  }
+
+  .forwho-roles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .forwho-page-hero {
+    padding: 1rem 0;
+  }
+
+  .forwho-page-title {
+    font-size: 1.75rem;
+  }
+
+  .forwho-role-card {
+    padding: 1.5rem;
+  }
+
+  .forwho-role-title {
+    font-size: 1.5rem;
+  }
+
+  .forwho-cta-section {
+    padding: 2rem 1.5rem;
+  }
+
+  .forwho-cta-title {
+    font-size: 1.5rem;
+  }
+}
+

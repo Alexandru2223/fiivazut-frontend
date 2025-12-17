@@ -1,0 +1,262 @@
+.post-brief-wrapper {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #0f172a, #020617);
+}
+
+.post-brief-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.75rem;
+}
+
+.post-brief-header {
+  margin-bottom: 2rem;
+}
+
+.brief-alert {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border: 1px solid transparent;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.75);
+}
+
+.brief-alert-error {
+  background: radial-gradient(circle at top left, rgba(248, 113, 113, 0.22), rgba(15, 23, 42, 0.98));
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+.brief-alert-content {
+  flex: 1;
+}
+
+.brief-alert-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fee2e2;
+  margin-bottom: 0.1rem;
+}
+
+.brief-alert-message {
+  font-size: 0.85rem;
+  color: #fecaca;
+}
+
+.brief-alert-close {
+  background: transparent;
+  border: none;
+  color: #fecaca;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  margin-left: 0.25rem;
+  line-height: 1;
+  border-radius: 999px;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.brief-alert-close:hover {
+  background: rgba(248, 113, 113, 0.1);
+  transform: scale(1.02);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #63b3ed;
+  text-decoration: none;
+  margin-bottom: 1rem;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #4299e1;
+}
+
+.post-brief-title {
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  color: #f9fafb;
+  margin: 0 0 0.5rem;
+}
+
+.post-brief-subtitle {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbd5f5;
+  margin: 0;
+}
+
+.post-brief-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-section {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.form-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f9fafb;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.required {
+  color: #fca5a5;
+}
+
+.form-input {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.96);
+  color: #f9fafb;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+  position: relative;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+  position: absolute;
+  right: 0.5rem;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.form-input[type="date"]::before {
+  content: '📅';
+  position: absolute;
+  right: 1rem;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #63b3ed;
+  background: rgba(15, 23, 42, 1);
+}
+
+.form-input::placeholder {
+  color: #6b7280;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.form-button {
+  padding: 0.875rem 1.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.form-button.cancel {
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: #e5e7eb;
+}
+
+.form-button.cancel:hover {
+  background: rgba(15, 23, 42, 1);
+  border-color: rgba(148, 163, 184, 0.6);
+  transform: translateY(-1px);
+}
+
+.form-button.submit {
+  background: #63b3ed;
+  color: #1a1e27;
+}
+
+.form-button.submit:hover:not(:disabled) {
+  background: #4299e1;
+  transform: translateY(-2px);
+}
+
+.form-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .post-brief-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-button {
+    width: 100%;
+  }
+}
+
